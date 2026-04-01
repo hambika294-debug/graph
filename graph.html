@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Health Insurance Premium Utilization</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      width: 600px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .info-box {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+    }
+
+    .box {
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      width: 45%;
+    }
+
+    .red {
+      background: #ffe5e5;
+      color: #c0392b;
+    }
+
+    .green {
+      background: #e6f7ef;
+      color: #27ae60;
+    }
+
+    .insight {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f0e9ff;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Health Insurance Premium Utilization (2023-24)</h2>
+  <div class="subtitle">Total Premium Collected: ₹1,16,000 Crore</div>
+
+  <div class="info-box">
+    <div class="box red">
+      Out of every ₹100 collected,<br><b>₹74 is paid in claims</b>
+    </div>
+    <div class="box green">
+      Out of every ₹100 collected,<br><b>₹26 is retained</b>
+    </div>
+  </div>
+
+  <canvas id="pieChart"></canvas>
+
+  <div class="insight">
+    💡 Insight: A higher claims share indicates increased healthcare utilization and risk exposure, influencing future premium rates.
+  </div>
+</div>
+
+<script>
+  const ctx = document.getElementById('pieChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: [
+        'Claims Paid (₹90,000 Cr - 78%)',
+        'Remaining (₹28,000 Cr - 22%)'
+      ],
+      datasets: [{
+        data: [74, 26],
+        backgroundColor: ['#e74c3c', '#27ae60'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
